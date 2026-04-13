@@ -58,6 +58,14 @@ Ver [docs/tasks/README.md](tasks/README.md) para el listado completo de 19 tarea
 
 ## Changelog
 
+### 2026-04-14 — task-19 completada
+
+- `DashboardPage` con encabezado "LTI — Sistema de Seguimiento de Talento" y `<Link>` a `/candidates/new`
+- Botón visualmente destacado (fondo azul, estilo inline)
+- 3 tests unitarios (renderiza título, renderiza botón, href correcto)
+- `App.test.tsx` actualizado: busca `/LTI/i` en lugar de `/Dashboard/i`
+- 30 tests frontend totales pasando
+
 ### 2026-04-14 — task-18 completada
 
 - `AddCandidateForm` compone PersonalInfoSection, EducationSection, WorkExperienceSection, CvUploadInput

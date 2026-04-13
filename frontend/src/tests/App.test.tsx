@@ -9,7 +9,7 @@ test('renders DashboardPage on root route', () => {
       <App />
     </MemoryRouter>
   )
-  expect(screen.getByText(/Dashboard/i)).toBeInTheDocument()
+  expect(screen.getByRole('heading', { level: 1 })).toHaveTextContent(/LTI/i)
 })
 
 test('renders AddCandidatePage heading on /candidates/new route', () => {
