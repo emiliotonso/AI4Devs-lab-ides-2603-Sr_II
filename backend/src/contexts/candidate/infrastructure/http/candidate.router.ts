@@ -6,6 +6,7 @@ import { CreateCandidateSchema } from './candidate.schema'
 
 export const createCandidateRouter = (controller: CandidateController): Router => {
   const router = Router()
+  router.get('/stats', controller.stats)
   router.post('/', uploadCv, validateRequest(CreateCandidateSchema), controller.create)
   return router
 }

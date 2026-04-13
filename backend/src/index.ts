@@ -27,7 +27,7 @@ app.get('/', (_req, res) => {
 // Composition root
 const repository = new PrismaCandidateRepository(prismaClient)
 const useCase = new CreateCandidateUseCase(repository)
-const controller = new CandidateController(useCase)
+const controller = new CandidateController(useCase, repository)
 const candidateRouter = createCandidateRouter(controller)
 
 app.use('/candidates', candidateRouter)

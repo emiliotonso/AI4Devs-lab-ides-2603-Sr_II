@@ -9,6 +9,12 @@ import {
 
 const BASE_URL = process.env.REACT_APP_API_URL ?? 'http://localhost:3010'
 
+export async function fetchStats(): Promise<{ totalCandidates: number }> {
+  const response = await fetch(`${BASE_URL}/candidates/stats`)
+  if (!response.ok) throw new Error('No se pudieron obtener las estadísticas')
+  return response.json()
+}
+
 export async function createCandidate(
   data: CreateCandidateFormData,
   cvFile: File | null

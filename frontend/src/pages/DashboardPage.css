@@ -64,3 +64,8 @@
   color: var(--color-text);
   margin: 0;
 }
+
+.dashboard-stat-na {
+  color: var(--color-text-muted);
+  font-size: var(--font-size-lg);
+}

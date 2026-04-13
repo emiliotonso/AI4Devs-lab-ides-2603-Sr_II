@@ -59,6 +59,10 @@ export class PrismaCandidateRepository implements CandidateRepository {
     }
   }
 
+  async count(): Promise<number> {
+    return this.prisma.candidate.count()
+  }
+
   private toPersistence(candidate: Candidate): {
     firstName: string
     lastName: string
