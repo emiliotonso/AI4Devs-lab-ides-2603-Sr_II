@@ -52,33 +52,44 @@ export function CvUploadInput({ onChange, error }: CvUploadInputProps) {
   }
 
   const displayError = validationError ?? error
+
   return (
-    <div>
-      <label htmlFor={inputId}>
-        Curriculum Vitae (PDF o DOCX, máx. 5 MB)
-      </label>
-      <input
-        ref={inputRef}
-        id={inputId}
-        type="file"
-        accept=".pdf,.docx"
-        onChange={handleChange}
-        aria-describedby={displayError ? errorId : undefined}
-        aria-invalid={displayError ? 'true' : 'false'}
-      />
-      {fileName && (
-        <span data-testid="cv-filename">{fileName}</span>
-      )}
-      {fileName && (
-        <button type="button" onClick={handleClear}>
-          Limpiar
-        </button>
-      )}
-      {displayError && (
-        <span id={errorId} role="alert">
-          {displayError}
-        </span>
-      )}
-    </div>
+    <fieldset>
+      <legend>Curriculum Vitae</legend>
+      <div className="cv-upload-wrapper">
+        <p className="cv-upload-hint">Adjunta el CV del candidato (PDF o DOCX, máx. 5 MB)</p>
+
+        {!fileName ? (
+          <label className="cv-upload-dropzone" htmlFor={inputId}>
+            <input
+              ref={inputRef}
+              id={inputId}
+              type="file"
+              accept=".pdf,.docx"
+              onChange={handleChange}
+              aria-describedby={displayError ? errorId : undefined}
+              aria-invalid={displayError ? 'true' : 'false'}
+            />
+            <span className="cv-upload-text">
+              <strong>Selecciona un archivo</strong> o arrástralo aquí
+            </span>
+          </label>
+        ) : (
+          <div className="cv-selected">
+            <span aria-hidden="true">📄</span>
+            <span className="cv-selected-name" data-testid="cv-filename">{fileName}</span>
+            <button type="button" className="btn btn-ghost" onClick={handleClear}>
+              Limpiar
+            </button>
+          </div>
+        )}
+
+        {displayError && (
+          <span id={errorId} className="field-error" role="alert">
+            {displayError}
+          </span>
+        )}
+      </div>
+    </fieldset>
   )
 }

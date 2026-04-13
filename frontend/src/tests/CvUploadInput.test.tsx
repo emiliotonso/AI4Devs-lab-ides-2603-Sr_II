@@ -7,10 +7,15 @@ function makeFile(name: string, type: string, sizeBytes: number): File {
   return new File([content], name, { type })
 }
 
+// Helper: get the hidden file input by id
+function getFileInput() {
+  return document.querySelector<HTMLInputElement>('#cv-upload')!
+}
+
 describe('CvUploadInput', () => {
   it('renders without a file selected', () => {
     render(<CvUploadInput onChange={jest.fn()} />)
-    expect(screen.getByLabelText(/Curriculum Vitae/)).toBeInTheDocument()
+    expect(screen.getByText(/selecciona un archivo/i)).toBeInTheDocument()
     expect(screen.queryByTestId('cv-filename')).toBeNull()
   })
 
@@ -19,7 +24,7 @@ describe('CvUploadInput', () => {
     render(<CvUploadInput onChange={onChange} />)
 
     const file = makeFile('resume.pdf', 'application/pdf', 100)
-    fireEvent.change(screen.getByLabelText(/Curriculum Vitae/), { target: { files: [file] } })
+    fireEvent.change(getFileInput(), { target: { files: [file] } })
 
     expect(screen.getByTestId('cv-filename')).toHaveTextContent('resume.pdf')
     expect(onChange).toHaveBeenCalledWith(file)
@@ -31,7 +36,7 @@ describe('CvUploadInput', () => {
     render(<CvUploadInput onChange={onChange} />)
 
     const file = makeFile('photo.jpg', 'image/jpeg', 100)
-    fireEvent.change(screen.getByLabelText(/Curriculum Vitae/), { target: { files: [file] } })
+    fireEvent.change(getFileInput(), { target: { files: [file] } })
 
     expect(screen.getByRole('alert')).toHaveTextContent('Solo se permiten archivos PDF o DOCX')
     expect(onChange).toHaveBeenCalledWith(null)
@@ -43,7 +48,7 @@ describe('CvUploadInput', () => {
     render(<CvUploadInput onChange={onChange} />)
 
     const oversized = makeFile('big.pdf', 'application/pdf', 5 * 1024 * 1024 + 1)
-    fireEvent.change(screen.getByLabelText(/Curriculum Vitae/), { target: { files: [oversized] } })
+    fireEvent.change(getFileInput(), { target: { files: [oversized] } })
 
     expect(screen.getByRole('alert')).toHaveTextContent('El archivo no debe superar 5 MB')
     expect(onChange).toHaveBeenCalledWith(null)
@@ -54,7 +59,7 @@ describe('CvUploadInput', () => {
     render(<CvUploadInput onChange={onChange} />)
 
     const file = makeFile('resume.pdf', 'application/pdf', 100)
-    fireEvent.change(screen.getByLabelText(/Curriculum Vitae/), { target: { files: [file] } })
+    fireEvent.change(getFileInput(), { target: { files: [file] } })
     expect(screen.getByTestId('cv-filename')).toBeInTheDocument()
 
     fireEvent.click(screen.getByRole('button', { name: /Limpiar/ }))

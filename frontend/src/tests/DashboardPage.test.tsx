@@ -14,7 +14,7 @@ function renderDashboard() {
 describe('DashboardPage', () => {
   it('renderiza el título del dashboard', () => {
     renderDashboard()
-    expect(screen.getByRole('heading', { level: 1 })).toHaveTextContent('LTI')
+    expect(screen.getByRole('heading', { level: 1 })).toHaveTextContent(/panel de reclutamiento/i)
   })
 
   it('renderiza el botón Añadir Candidato', () => {

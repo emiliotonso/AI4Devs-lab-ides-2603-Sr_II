@@ -9,7 +9,7 @@ test('renders DashboardPage on root route', () => {
       <App />
     </MemoryRouter>
   )
-  expect(screen.getByRole('heading', { level: 1 })).toHaveTextContent(/LTI/i)
+  expect(screen.getByRole('heading', { level: 1 })).toHaveTextContent(/panel de reclutamiento/i)
 })
 
 test('renders AddCandidatePage heading on /candidates/new route', () => {
