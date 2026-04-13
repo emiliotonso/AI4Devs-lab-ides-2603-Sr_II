@@ -58,6 +58,13 @@ Ver [docs/tasks/README.md](tasks/README.md) para el listado completo de 19 tarea
 
 ## Changelog
 
+### 2026-04-14 — task-15 completada
+
+- `WorkExperienceSection` con `useFieldArray`, añadir/eliminar entradas, validación endDate > startDate
+- endDate vacío se convierte a `undefined` (no string vacío) via `onChange` handler
+- 5 tests pasando (estado vacío, añadir, eliminar, fecha inválida, endDate undefined)
+- 15 tests frontend totales
+
 ### 2026-04-14 — task-14 completada
 
 - `EducationSection` con `useFieldArray`, añadir/eliminar entradas, validación endDate > startDate

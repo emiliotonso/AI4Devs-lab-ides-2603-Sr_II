@@ -2,7 +2,8 @@
 
 **Área:** Frontend  
 **Puntos:** 5  
-**Prioridad:** 15 — Cubre el criterio de aceptación de captura de experiencia laboral.
+**Prioridad:** 15  
+**Estado:** ✅ Completada — Cubre el criterio de aceptación de captura de experiencia laboral.
 
 ---
 
