@@ -58,6 +58,14 @@ Ver [docs/tasks/README.md](tasks/README.md) para el listado completo de 19 tarea
 
 ## Changelog
 
+### 2026-04-13 — task-3 completada
+
+- `CreateCandidateCommand` (tipo inmutable con todos los campos del candidato)
+- `CreateCandidateUseCase` orquesta: Email VO → Education[] → WorkExperience[] → Candidate → save
+- `CandidateRepositoryStub` en `test/stubs/` con `simulateError()` y `reset()` para tests
+- Fix: ternario con `fromNullable` reemplazado por `if/else` explícito para que TypeScript pueda narrowear `Maybe<FvDate>`
+- 117 tests pasando (20 nuevos en application layer)
+
 ### 2026-04-13 — task-2 completada
 
 - Dominio puro implementado: `Email`, `CandidateId` (VOs), `Education`, `WorkExperience`, `Candidate` (entidades), `CandidateRepository` (puerto)
