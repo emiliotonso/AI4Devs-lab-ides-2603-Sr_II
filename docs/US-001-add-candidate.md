@@ -58,6 +58,13 @@ Ver [docs/tasks/README.md](tasks/README.md) para el listado completo de 19 tarea
 
 ## Changelog
 
+### 2026-04-14 — task-11 completada
+
+- `index.ts` refactorizado como composition root: CORS, JSON, urlencoded, uploads estáticos, candidateRouter, errorHandler
+- Prisma singleton importado desde `@modules/database/prisma.client`, no instanciado en index
+- Error handler genérico text/plain eliminado; reemplazado por task-10
+- 145 tests pasando, build limpio
+
 ### 2026-04-14 — task-10 completada
 
 - `errorHandler` en `modules/shared/infrastructure/`: mapea Zod→400, dominio→422, MulterError→400, P2002→409, desconocido→500

@@ -2,7 +2,8 @@
 
 **Área:** Backend — `src/`  
 **Puntos:** 3  
-**Prioridad:** 11 — Conecta todos los componentes del backend en la aplicación Express. Sin este paso el servidor no funciona end-to-end.
+**Prioridad:** 11  
+**Estado:** ✅ Completada — Conecta todos los componentes del backend en la aplicación Express. Sin este paso el servidor no funciona end-to-end.
 
 ---
 

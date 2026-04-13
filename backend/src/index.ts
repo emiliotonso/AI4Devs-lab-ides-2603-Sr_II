@@ -1,28 +1,44 @@
-import { Request, Response, NextFunction } from 'express';
-import express from 'express';
-import { PrismaClient } from '@prisma/client';
-import dotenv from 'dotenv';
+import express from 'express'
+import cors from 'cors'
+import dotenv from 'dotenv'
 
-dotenv.config();
-const prisma = new PrismaClient();
+import { prismaClient } from '@modules/database/prisma.client'
+import { PrismaCandidateRepository } from '@contexts/candidate/infrastructure/persistence/prisma-candidate.repository'
+import { CreateCandidateUseCase } from '@contexts/candidate/application/create-candidate/create-candidate.use-case'
+import { CandidateController } from '@contexts/candidate/infrastructure/http/candidate.controller'
+import { createCandidateRouter } from '@contexts/candidate/infrastructure/http/candidate.router'
+import { errorHandler } from '@modules/shared/infrastructure/error-handler.middleware'
 
-export const app = express();
-export default prisma;
+dotenv.config()
 
-const port = 3010;
+export const app = express()
 
-app.get('/', (req, res) => {
-  res.send('Hola LTI!');
-});
+// Middlewares
+app.use(cors({ origin: process.env.CORS_ORIGIN ?? 'http://localhost:3000' }))
+app.use(express.json())
+app.use(express.urlencoded({ extended: true }))
+app.use('/uploads', express.static('uploads'))
 
-app.use((err: any, req: Request, res: Response, next: NextFunction) => {
-  console.error(err.stack);
-  res.type('text/plain'); 
-  res.status(500).send('Something broke!');
-});
+// Smoke test
+app.get('/', (_req, res) => {
+  res.send('Hola LTI!')
+})
+
+// Composition root
+const repository = new PrismaCandidateRepository(prismaClient)
+const useCase = new CreateCandidateUseCase(repository)
+const controller = new CandidateController(useCase)
+const candidateRouter = createCandidateRouter(controller)
+
+app.use('/candidates', candidateRouter)
+
+// Global error handler — must be last
+app.use(errorHandler)
+
+const port = process.env.PORT ?? 3010
 
 if (require.main === module) {
   app.listen(port, () => {
-    console.log(`Server is running at http://localhost:${port}`);
-  });
+    console.log(`Server is running at http://localhost:${port}`)
+  })
 }
