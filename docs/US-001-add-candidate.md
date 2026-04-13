@@ -58,6 +58,14 @@ Ver [docs/tasks/README.md](tasks/README.md) para el listado completo de 19 tarea
 
 ## Changelog
 
+### 2026-04-13 — task-8 completada
+
+- `candidate.schema.ts` con Zod: firstName/lastName requeridos, email validado, arrays con `z.preprocess(parseJsonArray)` para multipart
+- `validate-request.middleware.ts` genérico: body inválido → `next({ status: 400, details })`, válido → `req.body = parsed`
+- Fix: Zod v4 incompatible con TypeScript 4.9.5 → instalado `zod@3`
+- Fix: `error.flatten()` no expone campos anidados en arrays → test usa `error.format()` para verificar campo `company`
+- 137 tests pasando
+
 ### 2026-04-13 — task-7 completada
 
 - `upload-cv.middleware.ts` con `diskStorage`, `fileFilter` (MIME: PDF y DOCX), límite 5 MB

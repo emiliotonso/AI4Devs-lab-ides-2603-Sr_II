@@ -2,7 +2,20 @@
 
 **Área:** Backend — `contexts/candidate/infrastructure/http/`  
 **Puntos:** 5  
-**Prioridad:** 8 — Define el contrato HTTP de la API. Garantiza que ningún dato inválido llega al caso de uso.
+**Prioridad:** 8 — Define el contrato HTTP de la API. Garantiza que ningún dato inválido llega al caso de uso.  
+**Estado:** ✅ Completada
+
+---
+
+## Problemas encontrados y soluciones
+
+### P1: `npm install zod` instala Zod v4, incompatible con TypeScript 4.9.5
+**Causa:** Zod v4 usa características de TypeScript 5+ (como `using` declarations). El proyecto tiene TypeScript ^4.9.5.  
+**Solución:** Instalar `zod@3` (`npm install zod@3`). La API (`z.object`, `z.string`, etc.) es idéntica para nuestros propósitos.
+
+### P2: `error.flatten()` no incluye nombre del campo (`company`) en errores anidados de arrays
+**Causa:** `flatten()` aplana solo al primer nivel; errores dentro de items de arrays quedan en `fieldErrors.workExperience: ["..."]` sin el nombre del campo interno.  
+**Solución:** Usar `error.format()` para verificar el campo `company` en el test, que sí propaga errores hasta el campo específico del objeto anidado.
 
 ---
 
