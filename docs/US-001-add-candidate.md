@@ -1,0 +1,78 @@
+# US-001: Añadir Candidato al Sistema
+
+**Tipo:** User Story  
+**Rol:** Reclutador  
+**Estado:** En desarrollo
+
+---
+
+## Historia
+
+> Como reclutador,  
+> quiero tener la capacidad de añadir candidatos al sistema ATS,  
+> para que pueda gestionar sus datos y procesos de selección de manera eficiente.
+
+---
+
+## Criterios de Aceptación
+
+| # | Criterio | Estado |
+|---|----------|--------|
+| CA-1 | Botón/enlace visible en el dashboard para añadir candidato | Pendiente |
+| CA-2 | Formulario con campos: nombre, apellido, email, teléfono, dirección, educación, experiencia | Pendiente |
+| CA-3 | Validación de datos: email con formato válido, campos obligatorios no vacíos | Pendiente |
+| CA-4 | Carga de CV en formato PDF o DOCX | Pendiente |
+| CA-5 | Mensaje de confirmación al añadir exitosamente | Pendiente |
+| CA-6 | Mensaje de error adecuado ante fallo de servidor o conexión | Pendiente |
+| CA-7 | Accesible y compatible con diferentes dispositivos y navegadores | Pendiente |
+
+---
+
+## Notas
+
+- Interfaz intuitiva para minimizar tiempo de entrenamiento
+- Considerar autocompletado en campos de educación y experiencia (fuera de scope v1)
+
+---
+
+## Decisiones Técnicas
+
+| Decisión | Justificación |
+|----------|---------------|
+| Arquitectura Hexagonal + DDD | Definido en AGENTS.md. Alta cohesión, bajo acoplamiento, dominio independiente de frameworks |
+| Either / Maybe en vez de null/undefined | Convención del proyecto (AGENTS.md). Flujos fallibles explícitos sin excepciones |
+| FvDate wrapper sobre Date nativo | Convención del proyecto. Previene bugs de mutabilidad y zonas horarias |
+| Zod para validación HTTP | Schema-first, tipos inferidos, integración natural con TypeScript |
+| SQLite en tests de integración | Aislamiento sin Docker en CI, Prisma soporta ambos dialectos |
+| Jest (no Vitest) | El proyecto ya tiene Jest configurado; la migración está fuera de scope |
+| React Hook Form | Rendimiento (uncontrolled), validación integrada, soporte para arrays dinámicos |
+| Playwright para E2E | Definido en acuerdo con el equipo. Multi-browser, API moderna |
+
+---
+
+## Tareas
+
+Ver [docs/tasks/README.md](tasks/README.md) para el listado completo de 19 tareas.
+
+---
+
+## Changelog
+
+### 2026-04-13 — task-1 completada
+
+- `Object.freeze()` añadido a `left()` y `right()` para inmutabilidad real en runtime (readonly de TypeScript no es suficiente)
+- `app.listen()` guardado con `require.main === module` para evitar `EADDRINUSE` en tests
+- Configuración de path aliases (`@modules/*`, `@contexts/*`) en `tsconfig.json` y `jest.config.js`
+- `tsconfig.test.json` creado para incluir `test/**/*.ts` sin contaminar el build de producción
+- 49 tests pasando (Either: 16, Maybe: 14, FvDate: 15, app smoke test: 4)
+
+### 2026-04-13 — Planificación inicial
+
+- Creación del documento de US
+- Definición de 15 tareas iniciales con arquitectura Express plana
+- Decisión de cambiar a arquitectura Hexagonal (Ports & Adapters) + DDD según AGENTS.md
+- Revisión a 19 tareas con las capas: domain, application, infrastructure
+- Incorporación de wrappers Either, Maybe, FvDate como task-1 (fundamento)
+- Confirmación del stack de tests: Jest + Supertest (backend), React Testing Library + Playwright (frontend)
+- Aprobación de dependencias: zod, multer, cors (backend); react-router-dom, react-hook-form (frontend)
+- Autorización para ejecutar migraciones Prisma
