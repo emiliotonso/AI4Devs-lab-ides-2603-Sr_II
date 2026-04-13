@@ -2,7 +2,8 @@
 
 **Área:** Frontend  
 **Puntos:** 5  
-**Prioridad:** 17 — Puente entre el formulario y el backend. Sin él no hay persistencia.
+**Prioridad:** 17  
+**Estado:** ✅ Completada — Puente entre el formulario y el backend. Sin él no hay persistencia.
 
 ---
 

@@ -58,6 +58,14 @@ Ver [docs/tasks/README.md](tasks/README.md) para el listado completo de 19 tarea
 
 ## Changelog
 
+### 2026-04-14 — task-17 completada
+
+- `candidate-api.service.ts` con `createCandidate(data, cvFile)` → Either<ApiError, CandidateResponse>
+- FormData con education/workExperience serializados como JSON string; cv adjunto si no null
+- Tipos `CreateCandidateFormData`, `CandidateResponse`, `ApiError`, `Either` en frontend
+- 7 tests pasando (201, 400, 409, 500, cv en FormData, cv null, education JSON)
+- 27 tests frontend totales
+
 ### 2026-04-14 — task-16 completada
 
 - `CvUploadInput` con validación client-side de MIME type y tamaño (5 MB)
