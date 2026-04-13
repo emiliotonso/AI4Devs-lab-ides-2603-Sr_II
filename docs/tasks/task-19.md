@@ -2,7 +2,8 @@
 
 **Área:** Frontend  
 **Puntos:** 2  
-**Prioridad:** 19 — Punto de entrada visual para el reclutador. La más simple; toda la lógica sustancial ya existe.
+**Prioridad:** 19 — Punto de entrada visual para el reclutador. La más simple; toda la lógica sustancial ya existe.  
+**Estado:** ✅ Completada
 
 ---
 
@@ -28,14 +29,14 @@ frontend/src/pages/DashboardPage.tsx
 
 ## Criterios de aceptación
 
-- [ ] Encabezado visible (ej: "LTI — Sistema de Seguimiento de Talento")
-- [ ] Botón/enlace "Añadir Candidato" en área principal
-- [ ] Navega a `/candidates/new` usando `<Link>` de React Router (no `<a>` nativo)
-- [ ] Botón visualmente destacado
-- [ ] Texto descriptivo (accesibilidad — no solo icono)
-- [ ] TypeScript sin errores
+- [x] Encabezado visible (ej: "LTI — Sistema de Seguimiento de Talento")
+- [x] Botón/enlace "Añadir Candidato" en área principal
+- [x] Navega a `/candidates/new` usando `<Link>` de React Router (no `<a>` nativo)
+- [x] Botón visualmente destacado
+- [x] Texto descriptivo (accesibilidad — no solo icono)
+- [x] TypeScript sin errores
 
 ### Tests
-- [ ] Renderiza el título del dashboard
-- [ ] Renderiza el botón "Añadir Candidato"
-- [ ] El botón tiene `href` correcto hacia `/candidates/new`
+- [x] Renderiza el título del dashboard
+- [x] Renderiza el botón "Añadir Candidato"
+- [x] El botón tiene `href` correcto hacia `/candidates/new`
