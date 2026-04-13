@@ -6,7 +6,7 @@
     "scripts": {
         "start": "node -r ./register-paths.js dist/index.js",
         "dev": "ts-node-dev --respawn --transpile-only src/index.ts",
-        "build": "tsc",
+        "build": "npx prisma generate && tsc",
         "test": "jest",
         "prisma:init": "npx prisma init",
         "prisma:generate": "npx prisma generate",
