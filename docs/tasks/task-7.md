@@ -2,7 +2,8 @@
 
 **Área:** Backend — `contexts/candidate/infrastructure/http/`  
 **Puntos:** 3  
-**Prioridad:** 7 — Habilita la carga de archivos CV. Requerido por el controller antes de que llegue la petición.
+**Prioridad:** 7 — Habilita la carga de archivos CV. Requerido por el controller antes de que llegue la petición.  
+**Estado:** ✅ Completada
 
 ---
 

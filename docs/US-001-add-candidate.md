@@ -58,6 +58,14 @@ Ver [docs/tasks/README.md](tasks/README.md) para el listado completo de 19 tarea
 
 ## Changelog
 
+### 2026-04-13 — task-7 completada
+
+- `upload-cv.middleware.ts` con `diskStorage`, `fileFilter` (MIME: PDF y DOCX), límite 5 MB
+- `fileFilter` exportado para testabilidad directa sin mocks de Express
+- `uploads/` en `.gitignore` con `.gitkeep` commiteado
+- 5 tests pasando (fileFilter PDF, DOCX, imagen rechazada, texto rechazado, MulterError LIMIT_FILE_SIZE)
+- 122 tests totales pasando
+
 ### 2026-04-13 — task-6 completada
 
 - `prisma.client.ts` singleton de `PrismaClient` en `modules/database/`

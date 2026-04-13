@@ -3,3 +3,5 @@ test-integration.db
 test-integration.db-journal
 prisma/test-integration.db
 prisma/test-integration.db-journal
+uploads/*
+!uploads/.gitkeep
