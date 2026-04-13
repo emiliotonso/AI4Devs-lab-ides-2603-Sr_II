@@ -58,6 +58,16 @@ Ver [docs/tasks/README.md](tasks/README.md) para el listado completo de 19 tarea
 
 ## Changelog
 
+### 2026-04-14 — task-18 completada
+
+- `AddCandidateForm` compone PersonalInfoSection, EducationSection, WorkExperienceSection, CvUploadInput
+- Estados: loading (botón deshabilitado), success (mensaje + botones), error (banner descartable)
+- `setError` propaga errores 400 de Zod a campos RHF
+- Backend: `register-paths.js` resuelve aliases @modules/@contexts en runtime (tsconfig-paths)
+- Backend: `start` script actualizado a `node -r ./register-paths.js dist/index.js`
+- 5 tests E2E Playwright pasando (happy path, validación vacío, email inválido, añadir otro, volver dashboard)
+- 27 tests unitarios frontend pasando
+
 ### 2026-04-14 — task-17 completada
 
 - `candidate-api.service.ts` con `createCandidate(data, cvFile)` → Either<ApiError, CandidateResponse>
