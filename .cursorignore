@@ -1,0 +1,17 @@
+node_modules/
+dist/
+coverage/
+.git/
+*.log
+*.lock
+pnpm-lock.yaml
+package-lock.json
+
+assets/
+locales/
+scripts/
+dependency-graph.svg
+
+.vscode/
+.DS_Store
+.clinic/
