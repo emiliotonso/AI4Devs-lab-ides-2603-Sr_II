@@ -22,16 +22,16 @@ describe('EducationSection', () => {
     expect(screen.getByText('No hay formación añadida aún')).toBeInTheDocument()
   })
 
-  it('adds a new entry when clicking "Añadir educación"', () => {
+  it('adds a new entry when clicking "+ Añadir formación"', () => {
     render(<Wrapper />)
-    fireEvent.click(screen.getByRole('button', { name: /Añadir educación/ }))
+    fireEvent.click(screen.getByRole('button', { name: /añadir formación/i }))
     expect(screen.getByTestId('education-entry-0')).toBeInTheDocument()
     expect(screen.queryByText('No hay formación añadida aún')).toBeNull()
   })
 
   it('removes entry when clicking "Eliminar"', () => {
     render(<Wrapper />)
-    fireEvent.click(screen.getByRole('button', { name: /Añadir educación/ }))
+    fireEvent.click(screen.getByRole('button', { name: /añadir formación/i }))
     expect(screen.getByTestId('education-entry-0')).toBeInTheDocument()
 
     fireEvent.click(screen.getByRole('button', { name: /Eliminar formación 1/ }))
@@ -41,7 +41,7 @@ describe('EducationSection', () => {
 
   it('shows error when endDate is before startDate', async () => {
     render(<Wrapper />)
-    fireEvent.click(screen.getByRole('button', { name: /Añadir educación/ }))
+    fireEvent.click(screen.getByRole('button', { name: /añadir formación/i }))
 
     fireEvent.change(screen.getByLabelText(/Institución/), { target: { value: 'MIT' } })
     fireEvent.change(screen.getByLabelText(/Título/), { target: { value: 'CS' } })
