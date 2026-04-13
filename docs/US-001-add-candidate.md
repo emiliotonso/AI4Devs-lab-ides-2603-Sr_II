@@ -58,6 +58,13 @@ Ver [docs/tasks/README.md](tasks/README.md) para el listado completo de 19 tarea
 
 ## Changelog
 
+### 2026-04-14 — task-10 completada
+
+- `errorHandler` en `modules/shared/infrastructure/`: mapea Zod→400, dominio→422, MulterError→400, P2002→409, desconocido→500
+- Siempre responde JSON, loguea con `console.error`, nunca expone stack trace
+- 8 tests unitarios cubriendo cada fila del mapa de errores
+- 145 tests totales pasando
+
 ### 2026-04-14 — task-9 completada
 
 - `CandidateController.create`: mapea request → Command → useCase → 201/422/next(err)

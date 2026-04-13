@@ -2,7 +2,8 @@
 
 **Área:** Backend — `modules/shared/infrastructure/`  
 **Puntos:** 5  
-**Prioridad:** 10 — Garantiza que todos los errores del sistema producen respuestas JSON consistentes. Sin él los errores llegan al frontend como HTML o mensajes opacos.
+**Prioridad:** 10  
+**Estado:** ✅ Completada — Garantiza que todos los errores del sistema producen respuestas JSON consistentes. Sin él los errores llegan al frontend como HTML o mensajes opacos.
 
 ---
 
