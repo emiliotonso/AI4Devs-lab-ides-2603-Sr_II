@@ -2,7 +2,20 @@
 
 **Área:** Backend — `contexts/candidate/domain/`  
 **Puntos:** 8  
-**Prioridad:** 2 — Es el núcleo del negocio. Define qué es un Candidato, sus invariantes y el contrato que cualquier adaptador de persistencia debe cumplir.
+**Prioridad:** 2 — Es el núcleo del negocio.  
+**Estado:** ✅ Completada
+
+---
+
+## Problemas encontrados y soluciones
+
+### P1: `helpers.ts` interpretado como test suite por Jest
+**Causa:** El `testRegex` original `((/tests?)/.*|(\\.|/)(test|spec))\\.tsx?$` matcheaba cualquier archivo dentro de `test/`, incluyendo helpers sin tests.  
+**Solución:** Simplificar el regex a `(\\.|/)(test|spec)\\.tsx?$` para exigir el sufijo `.test.ts` o `.spec.ts` en el nombre del archivo.
+
+### P2: `nothing<string>()` — TypeScript no acepta type arguments
+**Causa:** `nothing` está definida como `(): Nothing` sin parámetros genéricos. TypeScript no permite `nothing<string>()`.  
+**Solución:** Usar `nothing()` sin type argument. TypeScript infiere correctamente `Nothing` como subtipo de `Maybe<string>` por la unión discriminada. Define qué es un Candidato, sus invariantes y el contrato que cualquier adaptador de persistencia debe cumplir.
 
 ---
 
