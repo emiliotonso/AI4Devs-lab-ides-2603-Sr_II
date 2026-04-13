@@ -2,7 +2,8 @@
 
 **Área:** Backend — Infrastructure / Persistence  
 **Puntos:** 2  
-**Prioridad:** 5 — La base de datos debe existir antes de poder implementar el adaptador de persistencia.
+**Prioridad:** 5 — La base de datos debe existir antes de poder implementar el adaptador de persistencia.  
+**Estado:** ✅ Completada
 
 ---
 
