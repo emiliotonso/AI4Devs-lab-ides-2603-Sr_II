@@ -2,7 +2,20 @@
 
 **Área:** Frontend  
 **Puntos:** 8  
-**Prioridad:** 13 — Núcleo del formulario. Contiene los campos obligatorios y establece el `useForm` que comparten las demás secciones.
+**Prioridad:** 13  
+**Estado:** ✅ Completada
+
+---
+
+## Problemas encontrados y soluciones
+
+### P1: `userEvent.setup()` no existe en `@testing-library/user-event` v13
+**Causa:** El proyecto tiene `@testing-library/user-event@^13.5.0`. `setup()` se introdujo en v14.  
+**Solución:** Usar la API de v13: `fireEvent.change` + `fireEvent.blur` + `fireEvent.submit`.
+
+### P2: CSS import falla con `SyntaxError: Unexpected token '.'` en Jest
+**Causa:** Jest no sabe parsear archivos CSS.  
+**Solución:** `moduleNameMapper` en `jest.config.js` que mapea `\.(css|less|scss)$` a un mock vacío (`styleMock.js`). — Núcleo del formulario. Contiene los campos obligatorios y establece el `useForm` que comparten las demás secciones.
 
 ---
 

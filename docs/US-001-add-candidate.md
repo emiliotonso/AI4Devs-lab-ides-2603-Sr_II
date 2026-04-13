@@ -58,6 +58,14 @@ Ver [docs/tasks/README.md](tasks/README.md) para el listado completo de 19 tarea
 
 ## Changelog
 
+### 2026-04-14 — task-13 completada
+
+- `candidate.types.ts` con `AddCandidateFormValues`, `EducationFormEntry`, `WorkExperienceFormEntry`
+- `PersonalInfoSection` con Controller + validación RHF, aria-invalid, aria-describedby, layout responsive
+- Fix: CSS imports en Jest requieren `moduleNameMapper` con `styleMock.js`
+- Fix: `userEvent.setup()` no existe en v13 → usar `fireEvent` directamente
+- 6 tests pasando (render, required, email pattern, submit válido)
+
 ### 2026-04-14 — task-12 completada
 
 - `BrowserRouter` añadido en `index.tsx`; `App.tsx` usa `<Routes>/<Route>` con `/` → DashboardPage y `/candidates/new` → AddCandidatePage
