@@ -18,3 +18,38 @@ model User {
   email String  @unique
   name  String?
 }
+
+model Candidate {
+  id             Int              @id @default(autoincrement())
+  firstName      String
+  lastName       String
+  email          String           @unique
+  phone          String?
+  address        String?
+  cvFilePath     String?
+  createdAt      DateTime         @default(now())
+  updatedAt      DateTime         @updatedAt
+  education      Education[]
+  workExperience WorkExperience[]
+}
+
+model Education {
+  id          Int       @id @default(autoincrement())
+  candidateId Int
+  institution String
+  title       String
+  startDate   DateTime
+  endDate     DateTime?
+  candidate   Candidate @relation(fields: [candidateId], references: [id], onDelete: Cascade)
+}
+
+model WorkExperience {
+  id          Int       @id @default(autoincrement())
+  candidateId Int
+  company     String
+  position    String
+  description String?
+  startDate   DateTime
+  endDate     DateTime?
+  candidate   Candidate @relation(fields: [candidateId], references: [id], onDelete: Cascade)
+}

@@ -2,7 +2,8 @@
 
 **Área:** Backend — Infrastructure / Persistence  
 **Puntos:** 5  
-**Prioridad:** 4 — Define el modelo de datos en la base de datos. Requerido por el adaptador Prisma (task-6).
+**Prioridad:** 4 — Define el modelo de datos en la base de datos.  
+**Estado:** ✅ Completada Requerido por el adaptador Prisma (task-6).
 
 ---
 
