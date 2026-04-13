@@ -32,7 +32,19 @@ function toCandidateResponse(candidate: Candidate): object {
 }
 
 export class CandidateController {
-  constructor(private readonly useCase: CreateCandidateUseCase) {}
+  constructor(
+    private readonly useCase: CreateCandidateUseCase,
+    private readonly repository: { count(): Promise<number> }
+  ) {}
+
+  stats = async (_req: Request, res: Response, next: NextFunction): Promise<void> => {
+    try {
+      const totalCandidates = await this.repository.count()
+      res.json({ totalCandidates })
+    } catch (err) {
+      next(err)
+    }
+  }
 
   create = async (req: Request, res: Response, next: NextFunction): Promise<void> => {
     const command: CreateCandidateCommand = {

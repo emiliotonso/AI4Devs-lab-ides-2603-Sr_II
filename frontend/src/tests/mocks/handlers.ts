@@ -15,6 +15,9 @@ export const successResponse = {
 }
 
 export const handlers = [
+  rest.get(`${API_URL}/candidates/stats`, (_req, res, ctx) => {
+    return res(ctx.status(200), ctx.json({ totalCandidates: 0 }))
+  }),
   rest.post(`${API_URL}/candidates`, (_req, res, ctx) => {
     return res(ctx.status(201), ctx.json(successResponse))
   }),
