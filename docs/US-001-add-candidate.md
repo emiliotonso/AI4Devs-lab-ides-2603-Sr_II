@@ -58,6 +58,12 @@ Ver [docs/tasks/README.md](tasks/README.md) para el listado completo de 19 tarea
 
 ## Changelog
 
+### 2026-04-14 — task-14 completada
+
+- `EducationSection` con `useFieldArray`, añadir/eliminar entradas, validación endDate > startDate
+- Mensaje vacío "No hay formación añadida aún" cuando no hay entradas
+- 4 tests pasando (estado vacío, añadir, eliminar, fecha inválida)
+
 ### 2026-04-14 — task-13 completada
 
 - `candidate.types.ts` con `AddCandidateFormValues`, `EducationFormEntry`, `WorkExperienceFormEntry`

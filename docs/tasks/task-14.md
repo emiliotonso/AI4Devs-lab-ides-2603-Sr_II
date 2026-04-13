@@ -2,7 +2,8 @@
 
 **Área:** Frontend  
 **Puntos:** 5  
-**Prioridad:** 14 — Cubre el criterio de aceptación de captura de historial educativo.
+**Prioridad:** 14  
+**Estado:** ✅ Completada — Cubre el criterio de aceptación de captura de historial educativo.
 
 ---
 
