@@ -2,7 +2,8 @@
 
 **Área:** Frontend  
 **Puntos:** 5  
-**Prioridad:** 16 — Cubre el criterio de carga de documentos. Opcional para el candidato pero requerido por la US.
+**Prioridad:** 16  
+**Estado:** ✅ Completada — Cubre el criterio de carga de documentos. Opcional para el candidato pero requerido por la US.
 
 ---
 

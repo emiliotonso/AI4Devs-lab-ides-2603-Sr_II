@@ -58,6 +58,13 @@ Ver [docs/tasks/README.md](tasks/README.md) para el listado completo de 19 tarea
 
 ## Changelog
 
+### 2026-04-14 — task-16 completada
+
+- `CvUploadInput` con validación client-side de MIME type y tamaño (5 MB)
+- Muestra nombre del archivo seleccionado; botón Limpiar para resetear
+- 5 tests pasando (render, PDF válido, tipo inválido, tamaño excedido, limpiar)
+- 20 tests frontend totales
+
 ### 2026-04-14 — task-15 completada
 
 - `WorkExperienceSection` con `useFieldArray`, añadir/eliminar entradas, validación endDate > startDate
