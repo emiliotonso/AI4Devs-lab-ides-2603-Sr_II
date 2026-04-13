@@ -2,7 +2,16 @@
 
 **Área:** Backend — `contexts/candidate/application/`  
 **Puntos:** 5  
-**Prioridad:** 3 — Orquesta el caso de uso principal de la US. Conecta el comando de entrada con el dominio y el puerto del repositorio.
+**Prioridad:** 3 — Orquesta el caso de uso principal  
+**Estado:** ✅ Completada
+
+---
+
+## Problemas encontrados y soluciones
+
+### P1: TypeScript no puede narrowear ternario con `fromNullable(endDate.right)`
+**Causa:** El ternario `endDate !== undefined && !isLeft(endDate) ? fromNullable(endDate.right) : fromNullable(undefined)` producía el tipo `Just<FvDate> | Nothing | Just<undefined>` porque TypeScript no podía desambiguar que `fromNullable(undefined)` debería ser `Maybe<FvDate>`, no `Maybe<undefined>`.  
+**Solución:** Reemplazar el ternario por un bloque `if/else` explícito con asignación a una variable local tipada `let endDate: Maybe<FvDate>`. TypeScript puede narrowear correctamente en este patrón. de la US. Conecta el comando de entrada con el dominio y el puerto del repositorio.
 
 ---
 
