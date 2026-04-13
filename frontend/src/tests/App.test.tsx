@@ -12,11 +12,11 @@ test('renders DashboardPage on root route', () => {
   expect(screen.getByText(/Dashboard/i)).toBeInTheDocument()
 })
 
-test('renders AddCandidatePage on /candidates/new route', () => {
+test('renders AddCandidatePage heading on /candidates/new route', () => {
   render(
     <MemoryRouter initialEntries={['/candidates/new']}>
       <App />
     </MemoryRouter>
   )
-  expect(screen.getByText(/Añadir Candidato/i)).toBeInTheDocument()
+  expect(screen.getByRole('heading', { name: /Añadir Candidato/i })).toBeInTheDocument()
 })

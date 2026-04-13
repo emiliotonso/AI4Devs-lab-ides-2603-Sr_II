@@ -2,7 +2,8 @@
 
 **Área:** Frontend  
 **Puntos:** 8  
-**Prioridad:** 18 — Ensambla todas las piezas del frontend y cierra el flujo completo end-to-end.
+**Prioridad:** 18  
+**Estado:** ✅ Completada — Ensambla todas las piezas del frontend y cierra el flujo completo end-to-end.
 
 ---
 
