@@ -1,9 +1,22 @@
-import React from 'react';
-import { render, screen } from '@testing-library/react';
-import App from '../App';
+import React from 'react'
+import { render, screen } from '@testing-library/react'
+import { MemoryRouter } from 'react-router-dom'
+import App from '../App'
 
-test('renders learn react link', () => {
-  render(<App />);
-  const linkElement = screen.getByText(/learn react/i);
-  expect(linkElement).toBeInTheDocument();
-});
+test('renders DashboardPage on root route', () => {
+  render(
+    <MemoryRouter initialEntries={['/']}>
+      <App />
+    </MemoryRouter>
+  )
+  expect(screen.getByText(/Dashboard/i)).toBeInTheDocument()
+})
+
+test('renders AddCandidatePage on /candidates/new route', () => {
+  render(
+    <MemoryRouter initialEntries={['/candidates/new']}>
+      <App />
+    </MemoryRouter>
+  )
+  expect(screen.getByText(/Añadir Candidato/i)).toBeInTheDocument()
+})

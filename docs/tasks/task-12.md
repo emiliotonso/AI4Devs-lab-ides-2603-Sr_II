@@ -2,7 +2,24 @@
 
 **Área:** Frontend  
 **Puntos:** 3  
-**Prioridad:** 12 — Base de navegación del frontend. Sin rutas no existe estructura donde montar ningún componente.
+**Prioridad:** 12  
+**Estado:** ✅ Completada
+
+---
+
+## Problemas encontrados y soluciones
+
+### P1: `ReferenceError: TextEncoder is not defined` al importar react-router-dom v7
+**Causa:** React Router v7 usa `TextEncoder` internamente. jsdom no lo incluye.  
+**Solución:** Archivo `setup.ts` (en `setupFiles`) que polyfilla `TextEncoder`/`TextDecoder` desde Node.js `util`.
+
+### P2: `@testing-library/jest-dom` falla con `expect is not defined` en `setupFiles`
+**Causa:** `setupFiles` corre antes de que Jest registre `expect`. El import de `jest-dom` llama `expect.extend()` inmediatamente.  
+**Solución:** Mover el import de `@testing-library/jest-dom` a `setupFilesAfterEnv` en un archivo separado `setup-after-env.ts`.
+
+### P3: `setupFilesAfterFramework` no es una clave válida de Jest
+**Causa:** Error tipográfico. La clave correcta de Jest es `setupFilesAfterEnv`.  
+**Solución:** Usar `setupFilesAfterEnv` en `jest.config.js`. — Base de navegación del frontend. Sin rutas no existe estructura donde montar ningún componente.
 
 ---
 

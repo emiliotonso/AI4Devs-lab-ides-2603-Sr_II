@@ -58,6 +58,12 @@ Ver [docs/tasks/README.md](tasks/README.md) para el listado completo de 19 tarea
 
 ## Changelog
 
+### 2026-04-14 — task-12 completada
+
+- `BrowserRouter` añadido en `index.tsx`; `App.tsx` usa `<Routes>/<Route>` con `/` → DashboardPage y `/candidates/new` → AddCandidatePage
+- jest frontend configurado: `setupFiles` para polyfill TextEncoder, `setupFilesAfterEnv` para jest-dom
+- 2 tests de rutas pasando (DashboardPage, AddCandidatePage)
+
 ### 2026-04-14 — task-11 completada
 
 - `index.ts` refactorizado como composition root: CORS, JSON, urlencoded, uploads estáticos, candidateRouter, errorHandler
