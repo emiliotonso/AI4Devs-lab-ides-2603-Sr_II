@@ -58,6 +58,15 @@ Ver [docs/tasks/README.md](tasks/README.md) para el listado completo de 19 tarea
 
 ## Changelog
 
+### 2026-04-14 — task-9 completada
+
+- `CandidateController.create`: mapea request → Command → useCase → 201/422/next(err)
+- `createCandidateRouter`: factory con cadena `uploadCv → validateRequest → controller.create`
+- `toCandidateResponse`: serializa Candidate de dominio a JSON plano (sin exponer VOs)
+- Tests Supertest: 7 casos (body válido, sin CV, con PDF, email duplicado, validación, relaciones, fechas inválidas)
+- Fix: fileFilter lanza Error genérico; error handler debe detectarlo explícitamente para devolver 400
+- 13 tests integración + 137 tests unitarios pasando
+
 ### 2026-04-13 — task-8 completada
 
 - `candidate.schema.ts` con Zod: firstName/lastName requeridos, email validado, arrays con `z.preprocess(parseJsonArray)` para multipart

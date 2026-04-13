@@ -2,7 +2,16 @@
 
 **Área:** Backend — `contexts/candidate/infrastructure/http/`  
 **Puntos:** 5  
-**Prioridad:** 9 — Expone el caso de uso via HTTP. Une todos los middlewares y el use case en el punto de entrada de la API.
+**Prioridad:** 9 — Expone el caso de uso via HTTP. Une todos los middlewares y el use case en el punto de entrada de la API.  
+**Estado:** ✅ Completada
+
+---
+
+## Problemas encontrados y soluciones
+
+### P1: Error del fileFilter de multer devuelve 500 en lugar de 400
+**Causa:** El error handler del test app no distinguía entre `MulterError`, `Error` del fileFilter ni errores del dominio. El `err.status` era `undefined` para errores lanzados por multer, resultando en 500.  
+**Solución:** El error handler (en test y futuro task-10 global) debe chequear explícitamente `instanceof multer.MulterError` y el mensaje del fileFilter para devolver 400.
 
 ---
 
