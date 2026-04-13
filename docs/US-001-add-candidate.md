@@ -58,6 +58,14 @@ Ver [docs/tasks/README.md](tasks/README.md) para el listado completo de 19 tarea
 
 ## Changelog
 
+### 2026-04-13 — task-2 completada
+
+- Dominio puro implementado: `Email`, `CandidateId` (VOs), `Education`, `WorkExperience`, `Candidate` (entidades), `CandidateRepository` (puerto)
+- `Candidate.reconstitute()` agregado para reconstruir desde persistencia sin re-validar
+- `jest.config.js` testRegex corregido: solo archivos `*.test.ts` son suites (evita que helpers sean interpretados como tests)
+- `nothing()` no acepta type arguments genéricos — se usa sin ellos, TypeScript infiere por unión discriminada
+- 97 tests pasando (48 nuevos en domain layer)
+
 ### 2026-04-13 — task-1 completada
 
 - `Object.freeze()` añadido a `left()` y `right()` para inmutabilidad real en runtime (readonly de TypeScript no es suficiente)
