@@ -58,6 +58,17 @@ Ver [docs/tasks/README.md](tasks/README.md) para el listado completo de 19 tarea
 
 ## Changelog
 
+### 2026-04-13 — task-6 completada
+
+- `prisma.client.ts` singleton de `PrismaClient` en `modules/database/`
+- `PrismaCandidateRepository` implementa `CandidateRepository` con mappers `toPersistence` / `toDomain`
+- `P2002` capturado como `left('El email ya está registrado')`; otros errores de Prisma se relanzanrelanzados al error handler
+- `prisma/schema.sqlite.prisma` + `generated/prisma-test-client` para tests de integración con SQLite
+- `jest.integration.config.js` con global setup/teardown (crea y elimina `test-integration.db`)
+- Fix: `instanceof` cruzado entre módulos Prisma reemplazado por `'code' in err && err.code === 'P2002'`
+- Fix: `jest.config.js` raíz cambiado a `test/units` para no ejecutar tests de integración en `npm test`
+- 5 tests de integración + 117 tests unitarios pasando
+
 ### 2026-04-13 — task-3 completada
 
 - `CreateCandidateCommand` (tipo inmutable con todos los campos del candidato)

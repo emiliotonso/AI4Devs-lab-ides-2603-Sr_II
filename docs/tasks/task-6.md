@@ -2,7 +2,20 @@
 
 **Área:** Backend — `contexts/candidate/infrastructure/persistence/`  
 **Puntos:** 8  
-**Prioridad:** 6 — Implementa el puerto del repositorio. Sin él el caso de uso no puede persistir datos.
+**Prioridad:** 6 — Implementa el puerto del repositorio. Sin él el caso de uso no puede persistir datos.  
+**Estado:** ✅ Completada
+
+---
+
+## Problemas encontrados y soluciones
+
+### P1: `instanceof Prisma.PrismaClientKnownRequestError` falla en tests de integración con SQLite
+**Causa:** El cliente SQLite de pruebas (`generated/prisma-test-client`) es un módulo diferente al cliente PostgreSQL de producción (`@prisma/client`). El operador `instanceof` compara la cadena de prototipos, que difiere entre módulos distintos aunque sean estructuralmente idénticos.  
+**Solución:** Reemplazar `instanceof Prisma.PrismaClientKnownRequestError` por `err instanceof Error && 'code' in err && err.code === 'P2002'`. Esta comprobación es agnóstica al origen del cliente Prisma.
+
+### P2: Tests de integración incluidos en la suite de tests unitarios
+**Causa:** `jest.config.js` tenía `roots: ['<rootDir>/src', '<rootDir>/test']`, que incluía `test/integration/`. Al cargarse sin `TEST_DATABASE_URL`, el constructor del cliente SQLite lanzaba un error de validación.  
+**Solución:** Cambiar el root de tests unitarios a `'<rootDir>/test/units'`. Los tests de integración solo corren con `jest.integration.config.js`.
 
 ---
 
