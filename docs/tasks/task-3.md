@@ -11,7 +11,12 @@
 
 ### P1: TypeScript no puede narrowear ternario con `fromNullable(endDate.right)`
 **Causa:** El ternario `endDate !== undefined && !isLeft(endDate) ? fromNullable(endDate.right) : fromNullable(undefined)` producía el tipo `Just<FvDate> | Nothing | Just<undefined>` porque TypeScript no podía desambiguar que `fromNullable(undefined)` debería ser `Maybe<FvDate>`, no `Maybe<undefined>`.  
-**Solución:** Reemplazar el ternario por un bloque `if/else` explícito con asignación a una variable local tipada `let endDate: Maybe<FvDate>`. TypeScript puede narrowear correctamente en este patrón. de la US. Conecta el comando de entrada con el dominio y el puerto del repositorio.
+**Solución:** Reemplazar el ternario por un bloque `if/else` explícito con asignación a una variable local tipada `let endDate: Maybe<FvDate>`. TypeScript puede narrowear correctamente en este patrón.
+
+### P2: `CandidateRepositoryStub` no implementaba `count()` — suite de tests falla al compilar
+**Causa:** Al añadir `GET /candidates/stats` (Octavo Prompt), se extendió `CandidateRepository` con el método `count(): Promise<number>`. El stub de test `test/stubs/candidate.repository.stub.ts` no fue actualizado, por lo que TypeScript rechazaba la asignación del stub al tipo `CandidateRepository` en el test del use case.  
+**Solución:** Añadir `async count(): Promise<number> { return this._saved.length }` al `CandidateRepositoryStub`. Los 145 tests del backend pasan correctamente.  
+**Archivos modificados:** `backend/test/stubs/candidate.repository.stub.ts`
 
 ---
 

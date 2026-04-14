@@ -35,6 +35,10 @@ export class CandidateRepositoryStub implements CandidateRepository {
     return right(persisted)
   }
 
+  async count(): Promise<number> {
+    return this._saved.length
+  }
+
   getSaved(): Candidate[] {
     return [...this._saved]
   }

@@ -58,6 +58,13 @@ Ver [docs/tasks/README.md](tasks/README.md) para el listado completo de 19 tarea
 
 ## Changelog
 
+### 2026-04-14 — fix: CandidateRepositoryStub — count() añadido
+
+- `CandidateRepositoryStub` no implementaba `count(): Promise<number>`, introducido al extender `CandidateRepository` con la funcionalidad de stats (Octavo Prompt)
+- TypeScript rechazaba la asignación del stub en `create-candidate.use-case.test.ts`
+- Solución: añadir `async count()` al stub; retorna `this._saved.length`
+- 145 tests backend pasando, 39 tests frontend pasando
+
 ### 2026-04-14 — task-19 completada
 
 - `DashboardPage` con encabezado "LTI — Sistema de Seguimiento de Talento" y `<Link>` a `/candidates/new`
